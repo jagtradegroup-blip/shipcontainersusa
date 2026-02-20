@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipContainersUSA - Professional Container Sales & Delivery</title>
+    <meta name="description" content="Professional shipping container sales. Transparent pricing, fast delivery throughout Florida. 8+ years logistics experience.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="logo">ShipContainersUSA</div>
+            <div class="nav-links">
+                <a href="#quote">Quote</a>
+                <a href="#fits-calculator">What Fits?</a>
+                <a href="#containers">Containers</a>
+                <a href="#delivery">Delivery</a>
+                <a href="tel:+19544807021">Call Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Professional Container Sales<br>& Delivery</h1>
+            <p class="hero-subtitle">Premium shipping containers for Florida businesses</p>
+            <a href="#quote" class="btn-primary">Get Instant Quote</a>
+        </div>
+    </section>
+
+    <!-- Quote Calculator -->
+    <section class="section quote-section" id="quote">
+        <div class="container">
+            <h2>Calculate Your Quote</h2>
+            <p class="section-intro">Estimated pricing • Final quote subject to availability & delivery location</p>
+            
+            <div class="quote-card">
+                <div class="quote-inputs">
+                    <select id="size" class="input">
+                        <option value="3200">10ft Standard - $3,200</option>
+                        <option value="3800" selected>20ft Standard - $3,800</option>
+                        <option value="4500">40ft Standard - $4,500</option>
+                        <option value="4800">40ft High Cube - $4,800</option>
+                    </select>
+                    
+                    <input type="text" id="zip" class="input" placeholder="Your ZIP Code" maxlength="5">
+                    
+                    <button onclick="calc()" class="btn-primary">Calculate</button>
+                </div>
+                
+                <div id="result" class="quote-result" style="display:none;">
+                    <div class="result-line">
+                        <span>Container:</span>
+                        <span id="r-container"></span>
+                    </div>
+                    <div class="result-line">
+                        <span>Delivery:</span>
+                        <span id="r-delivery"></span>
+                    </div>
+                    <div class="result-total">
+                        <span>Total:</span>
+                        <span id="r-total"></span>
+                    </div>
+                    <p class="result-note">Timeline: <span id="r-time"></span></p>
+                    <a href="mailto:info@shipcontainersusa.com" class="btn-secondary">Request Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Fits Calculator -->
+    <section class="section" id="fits-calculator">
+        <div class="container">
+            <h2>What Fits Inside?</h2>
+            <p class="section-intro">See which container size you need for your items</p>
+            
+            <div class="fits-calc-container">
+                <div class="fits-left">
+                    <h3>What are you storing?</h3>
+                    <p class="fits-subtitle">Select all that apply:</p>
+                    
+                    <div class="items-grid">
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="150" data-name="Car/Vehicle">
+                            <span>🚗 Car/Vehicle</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="120" data-name="Motorcycle/ATV">
+                            <span>🏍️ Motorcycle/ATV</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="200" data-name="Furniture Set (Living Room)">
+                            <span>🛋️ Furniture Set</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="80" data-name="Bedroom Set">
+                            <span>🛏️ Bedroom Set</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="100" data-name="Tools/Workshop Equipment">
+                            <span>🔧 Tools/Equipment</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="60" data-name="Appliances">
+                            <span>📺 Appliances</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="40" data-name="Boxes (10-15)">
+                            <span>📦 Boxes (10-15)</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="50" data-name="Business Inventory">
+                            <span>📊 Business Inventory</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="180" data-name="Construction Materials">
+                            <span>🏗️ Construction Materials</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="30" data-name="Seasonal Items">
+                            <span>🎄 Seasonal Items</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="70" data-name="Lawn/Garden Equipment">
+                            <span>🌱 Lawn Equipment</span>
+                        </label>
+                        <label class="item-checkbox">
+                            <input type="checkbox" value="90" data-name="Sports Equipment">
+                            <span>⚽ Sports Equipment</span>
+                        </label>
+                    </div>
+                    
+                    <button onclick="calculateFits()" class="btn-primary" style="width: 100%; margin-top: 2rem;">Calculate Size Needed</button>
+                </div>
+                
+                <div class="fits-right" id="fits-result" style="display: none;">
+                    <div class="fits-result-card">
+                        <h3>Your Perfect Container</h3>
+                        <div class="fits-size" id="fits-size-display">20ft Standard</div>
+                        <div class="fits-price" id="fits-price-display">$3,800</div>
+                        
+                        <div class="fits-items-list" id="fits-items-display"></div>
+                        
+                        <div class="fits-details">
+                            <div class="fits-detail-row">
+                                <span>Capacity:</span>
+                                <span id="fits-capacity">1,165 cu ft</span>
+                            </div>
+                            <div class="fits-detail-row">
+                                <span>Dimensions:</span>
+                                <span id="fits-dimensions">8'W × 20'L × 8.5'H</span>
+                            </div>
+                        </div>
+                        
+                        <div class="fits-email-capture">
+                            <p><strong>Get your personalized quote + storage tips</strong></p>
+                            <input type="email" id="fits-email" class="input" placeholder="Your email" style="margin-bottom: 1rem;">
+                            <button onclick="sendFitsQuote()" class="btn-primary" style="width: 100%;">Email My Quote</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Containers -->
+    <section class="section section-dark" id="containers">
+        <div class="container">
+            <h2>Available Containers</h2>
+            <p class="section-intro">Prices include delivery in South Florida • Subject to availability</p>
+            
+            <div class="container-grid">
+                <div class="container-card">
+                    <div class="card-size">10ft</div>
+                    <div class="card-price">$3,200</div>
+                    <ul class="card-specs">
+                        <li>560 cu ft capacity</li>
+                        <li>8'W × 10'L × 8.5'H</li>
+                        <li>Perfect for tools</li>
+                    </ul>
+                </div>
+                
+                <div class="container-card featured">
+                    <div class="card-badge">Popular</div>
+                    <div class="card-size">20ft</div>
+                    <div class="card-price">$3,800</div>
+                    <ul class="card-specs">
+                        <li>1,165 cu ft capacity</li>
+                        <li>8'W × 20'L × 8.5'H</li>
+                        <li>Most common size</li>
+                    </ul>
+                </div>
+                
+                <div class="container-card">
+                    <div class="card-size">40ft</div>
+                    <div class="card-price">$4,500</div>
+                    <ul class="card-specs">
+                        <li>2,385 cu ft capacity</li>
+                        <li>8'W × 40'L × 8.5'H</li>
+                        <li>Maximum space</li>
+                    </ul>
+                </div>
+                
+                <div class="container-card">
+                    <div class="card-size">40ft HC</div>
+                    <div class="card-price">$4,800</div>
+                    <ul class="card-specs">
+                        <li>2,700 cu ft capacity</li>
+                        <li>8'W × 40'L × 9.5'H</li>
+                        <li>Extra headroom</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery -->
+    <section class="section" id="delivery">
+        <div class="container">
+            <h2>Professional Delivery</h2>
+            
+            <div class="delivery-grid">
+                <div class="delivery-item">
+                    <h3>Statewide</h3>
+                    <p>Florida coverage. Fast turnaround.</p>
+                </div>
+                <div class="delivery-item">
+                    <h3>Precision Placement</h3>
+                    <p>Crane service included.</p>
+                </div>
+                <div class="delivery-item">
+                    <h3>3-7 Days</h3>
+                    <p>Average delivery time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-dark">
+        <div class="container contact-section">
+            <h2>Get Started</h2>
+            <p class="section-intro">Call or email for immediate assistance</p>
+            
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <div class="contact-label">Phone</div>
+                    <a href="tel:+19544807021" class="contact-value">(954) 480-7021</a>
+                </div>
+                <div class="contact-box">
+                    <div class="contact-label">Email</div>
+                    <a href="mailto:info@shipcontainersusa.com" class="contact-value">info@shipcontainersusa.com</a>
+                </div>
+            </div>
+            
+            <p class="credentials">8+ Years Logistics Experience • Professional Delivery • Florida Statewide Coverage</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 ShipContainersUSA. Professional container sales and delivery.</p>
+    </footer>
+
+    <!-- AI Chat Assistant -->
+    <div id="chat-widget" class="chat-widget">
+        <div class="chat-header" onclick="toggleChat()">
+            <span class="chat-icon">💬</span>
+            <span class="chat-title">Container Expert</span>
+            <span class="chat-toggle">−</span>
+        </div>
+        <div id="chat-body" class="chat-body">
+            <div class="chat-welcome">
+                <strong>Hi! I'm your Container Expert.</strong>
+                <p>Ask me about sizes, pricing, delivery, or anything else!</p>
+            </div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Ask a question...">
+                <button onclick="sendMessage()" class="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
